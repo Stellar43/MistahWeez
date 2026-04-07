@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MistahWeez – Park Leader Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🌳</div>
+    <div class="logo-text">
+      <h1>MistahWeez</h1>
+      <p>Park Assistant</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="chat">
+      <span>💬</span><span>Chat</span>
+    </button>
+    <button class="nav-btn" data-tab="data">
+      <span>📊</span><span>Data analyse</span>
+    </button>
+    <button class="nav-btn" data-tab="history">
+      <span>📋</span><span>Geschiedenis</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="status-dot"></span>Sparkx Utrecht
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- ── CHAT TAB ── -->
+  <div class="tab-content active" id="tab-chat">
+    <div class="chat-header">
+      <h2>Chat met MistahWeez</h2>
+      <p>Stel vragen, brainstorm ideeën, of vraag om hulp bij je werk als parkleider</p>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="message assistant">
+        <div class="avatar">🌳</div>
+        <div class="bubble">
+          <p>Hoi! Ik ben MistahWeez, je AI-assistent voor je rol als parkleider bij Sparkx Utrecht. 👋</p>
+          <p>Ik kan je helpen met:</p>
+          <ul>
+            <li>🗂️ Dagelijkse taken en planning</li>
+            <li>📊 Verkoop- en bezoekersdata analyseren</li>
+            <li>💡 Brainstormen over activiteiten en evenementen</li>
+            <li>📝 Berichten en rapporten opstellen</li>
+            <li>📸 Foto's van het park analyseren</li>
+          </ul>
+          <p>Je kunt me ook bereiken via WhatsApp of e-mail. Hoe kan ik je helpen?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea
+          id="chat-input"
+          placeholder="Typ je bericht... (Enter om te sturen, Shift+Enter voor nieuwe regel)"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="send-btn" title="Sturen">➤</button>
+      </div>
+      <p class="hint">💡 Tip: Je kunt ook foto's bespreken via WhatsApp</p>
+    </div>
+  </div>
+
+  <!-- ── DATA TAB ── -->
+  <div class="tab-content" id="tab-data">
+    <div class="data-tab">
+      <h2>📊 Data analyse</h2>
+      <p>Upload een CSV of Excel bestand om verkoopdata, bezoekersaantallen of andere parkdata te analyseren.</p>
+
+      <div class="upload-zone" id="upload-zone">
+        <div class="upload-icon">📂</div>
+        <h3>Sleep een bestand hierheen</h3>
+        <p>Ondersteunde formaten: CSV, Excel (.xlsx, .xls) • Max 20 MB</p>
+        <button class="upload-btn" id="upload-trigger-btn">Bestand kiezen</button>
+        <input type="file" id="file-input" accept=".csv,.xlsx,.xls" />
+      </div>
+
+      <div id="upload-progress" class="analysis-result hidden">
+        <h3>⏳ Bezig met analyseren...</h3>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+        <p style="font-size:13px; color: var(--text-muted);">AI analyseert je data en genereert inzichten...</p>
+      </div>
+
+      <div id="analysis-result" class="hidden"></div>
+
+      <div id="upload-history">
+        <h3 style="font-size:15px; margin-bottom:14px;">Recente uploads</h3>
+        <div id="upload-list" class="history-list">
+          <p class="loading-msg">Laden...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HISTORY TAB ── -->
+  <div class="tab-content" id="tab-history">
+    <div class="history-tab">
+      <h2>📋 Berichtgeschiedenis</h2>
+      <p>Alle berichten via chat, WhatsApp en e-mail</p>
+
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">Alles</button>
+        <button class="filter-btn" data-filter="web">💬 Chat</button>
+        <button class="filter-btn" data-filter="whatsapp">📱 WhatsApp</button>
+        <button class="filter-btn" data-filter="email">📧 E-mail</button>
+      </div>
+
+      <div id="history-list" class="history-list">
+        <p class="loading-msg">Laden...</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
